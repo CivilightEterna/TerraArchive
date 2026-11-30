@@ -1,0 +1,576 @@
+/*   1. БАЗА и переменные всякие */
+:root {
+    --bg-color: #0a0e14;
+    --bg-card: #121820;
+    --bg-card-hover: #1a2230;
+    --text-main: #e0e0e0;
+    --text-muted: #8b949e;
+
+    --accent-cyan: #00e5ff;
+    --accent-amber: #ffb300;
+
+    --danger-red: #ff3333;
+    --danger-orange: #ff8800;
+    --danger-yellow: #ffcc00;
+
+    --border-color: #2a3441;
+    --glow-cyan: 0 0 15px rgba(0, 229, 255, 0.2);
+
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Oswald', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+/*  2. header (Flexbox) */
+.main-header {
+    /* flexbox - выровнял логотип и меню по краям */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: rgba(10, 14, 20, 0.9);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    color: var(--accent-cyan);
+    font-size: 1.5rem;
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.main-nav ul {
+    /* flexbox - выстроил пункты меню в ряд */
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.main-nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.main-nav a:hover {
+    color: var(--accent-cyan);
+}
+
+/*  3. hero section (Grid) */
+.hero {
+    /* grid - делю экран на две колонки */
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 80px 5%;
+    min-height: 70vh;
+    background: radial-gradient(circle at 70% 50%, rgba(0, 229, 255, 0.05) 0%, transparent 50%);
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+/* делаем кнопочку красивой и молодежной */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 2px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-cyan);
+    color: var(--bg-color);
+    box-shadow: var(--glow-cyan);
+}
+
+.hero-image {
+    width: 100%;
+    height: 400px;
+    border-radius: 4px;
+}
+
+/*  4. чуть чуть для секций */
+section {
+    padding: 80px 5%;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--accent-cyan);
+    padding-left: 15px;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    padding-left: 19px;
+}
+
+/*  5. табличка артефактов (Grid #1) */
+.artifacts-grid {
+    /* grid - адаптирующаяся сетка карточек */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.artifact-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.artifact-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.card-img {
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.hero-image {
+    width: 100%;
+    height: 400px;
+    border-radius: 4px;
+    background-color: transparent;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.artifact-card:hover .card-img img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    /* flexbox - прижимаем контент к низу карточки (ну чтоб одной высоты были) */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.card-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/*  6. не самая симметричная сеточка угроз (Grid #2) */
+.threats-grid {
+    /* grid - ну юзаем grid-template-areas для асимметричной композиции */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: 
+        "large small1"
+        "large small2";
+    gap: 25px;
+}
+
+.threat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color); 
+    padding: 30px;
+    border-radius: 4px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* БОООЛЬШАЯ карточка */
+.threat-card.large-card {
+    grid-area: large;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.threats-grid > .threat-card:nth-child(2) { grid-area: small1; }
+.threats-grid > .threat-card:nth-child(3) { grid-area: small2; }
+
+.threat-header {
+    /* flexbox - чтоб заголовок и уровень угрозы в одну строку были */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.threat-header h3 {
+    font-size: 1.5rem;
+}
+
+.danger-level {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    border: 1px solid currentColor;
+}
+
+/* настраиваю стили для угроз разного уровня */
+
+.threat-critical {
+    border-color: rgba(255, 51, 51, 0.3);
+    background: linear-gradient(135deg, #121820 0%, #1a1015 100%);
+}
+.threat-critical.large-card {
+    border-left: 4px solid var(--danger-red);
+}
+.threat-critical .danger-level {
+    color: var(--danger-red);
+}
+.threat-critical:hover {
+    border-color: var(--danger-red);
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.15);
+}
+
+.threat-high {
+    border-color: rgba(255, 136, 0, 0.3);
+}
+.threat-high .danger-level {
+    color: var(--danger-orange);
+}
+.threat-high:hover {
+    border-color: var(--danger-orange);
+    box-shadow: 0 0 15px rgba(255, 136, 0, 0.15);
+}
+
+.threat-medium {
+    border-color: rgba(255, 204, 0, 0.3);
+}
+.threat-medium .danger-level {
+    color: var(--danger-yellow);
+}
+.threat-medium:hover {
+    border-color: var(--danger-yellow);
+    box-shadow: 0 0 15px rgba(255, 204, 0, 0.15);
+}
+
+.threat-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/*  7. шкалу опасности делаю (flexbox) */
+.scale-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.scale-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.scale-name {
+    font-family: var(--font-heading);
+    width: 200px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scale-bar {
+    flex-grow: 1; 
+    height: 8px;
+    background-color: var(--bg-card);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.scale-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.fill-critical { background-color: var(--danger-red); width: 99%; }
+.fill-high { background-color: var(--danger-orange); width: 85%; }
+.fill-medium { background-color: var(--danger-yellow); width: 60%; }
+
+.scale-value {
+    font-family: var(--font-heading);
+    width: 50px;
+    text-align: right;
+    color: var(--accent-cyan);
+}
+
+/*  8. Отзывы разных человечков (flexbox) */
+.reviews-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.review-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 30px;
+    /* flexbox - карточку на равные доли */
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.review-card::before {
+    content: "“";
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 4rem;
+    color: var(--border-color);
+    font-family: serif;
+    line-height: 1;
+}
+
+.review-text {
+    color: var(--text-main);
+    font-style: italic;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.review-author {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+}
+
+.review-author strong {
+    color: var(--accent-cyan);
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+}
+
+.review-author span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* 9. футер строим (flexbox) */
+.main-footer {
+    background-color: #05080c;
+    padding: 60px 5% 40px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-info {
+    max-width: 300px;
+}
+
+.footer-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 15px;
+}
+
+.footer-links h4 {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    color: var(--accent-cyan);
+}
+
+.footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a, .footer-links li {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-cyan);
+}
+
+/*  10. адаптирование */
+
+/* Планшеты (от 640px до 1024px) */
+@media (max-width: 1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 5%;
+    }
+    .hero-content p {
+        margin: 0 auto 30px;
+    }
+    .hero-image {
+        height: 300px;
+    }
+
+    .threats-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "large"
+            "small1"
+            "small2";
+    }
+}
+
+/* Айфоны-телефоны (до 640px) */
+@media (max-width: 640px) {
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .threat-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .scale-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .scale-name {
+        width: 100%;
+    }
+
+    .scale-bar {
+        width: 100%;
+    }
+
+    .scale-value {
+        width: 100%;
+        text-align: left;
+    }
+
+    .main-footer {
+        flex-direction: column;
+        gap: 30px;
+    }
+}
